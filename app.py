@@ -85,27 +85,3 @@ while True:
         print(word_chunk, end="", flush=True)
 
     print("\n")  # Add a blank line when the AI is finished
-
-# 5. The Interactive Chatbot Loop
-print("\n==================================================")
-print("Arellano University AI Chatbot is ready!")
-print("Type 'exit' to stop.")
-print("==================================================")
-
-while True:
-    # This creates the prompt waiting for your input
-    user_input = input("\nYou: ")
-
-    # Check if the user wants to quit
-    if user_input.lower() == 'exit':
-        print("Goodbye!")
-        break
-
-    # Send the user's question to the AI and stream the answer word-by-word
-    print("AI: ", end="", flush=True)
-
-    # Use .stream() instead of .invoke()
-    for chunk in rag_chain.stream(user_input):
-        print(chunk, end="", flush=True)
-
-    print("\n")  # Add a blank line when the AI is finished
